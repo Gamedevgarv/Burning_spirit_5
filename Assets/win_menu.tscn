@@ -1,0 +1,256 @@
+[gd_scene load_steps=19 format=3 uid="uid://bthv8ufknicw4"]
+
+[ext_resource type="Script" uid="uid://bawg7mipqjfm8" path="res://win_menu.gd" id="1_2bd58"]
+[ext_resource type="FontFile" uid="uid://c348jopyqs4tg" path="res://Assets/font/BBH_Sans_Hegarty/BBHSansHegarty-Regular.ttf" id="1_51pe1"]
+[ext_resource type="Texture2D" uid="uid://cp1ckxjk56hak" path="res://Assets/win_bg.png" id="1_rbv0y"]
+[ext_resource type="Shader" uid="uid://dgdvrkynd8wk" path="res://main.gdshader" id="3_smyt7"]
+[ext_resource type="AudioStream" uid="uid://cp2ts2vjvgmp1" path="res://Assets/Sfx/ui_click_sfx.wav" id="5_8822n"]
+[ext_resource type="AudioStream" uid="uid://cq5d5jt84tqg" path="res://Assets/Sfx/btn_press_sfx.wav" id="6_66pfa"]
+[ext_resource type="AudioStream" uid="uid://gdtsl6irt7di" path="res://Assets/Sfx/cinematic-2-180685.mp3" id="7_66pfa"]
+
+[sub_resource type="FontVariation" id="FontVariation_smyt7"]
+base_font = ExtResource("1_51pe1")
+
+[sub_resource type="FontVariation" id="FontVariation_51pe1"]
+base_font = ExtResource("1_51pe1")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_smyt7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2bd58"]
+
+[sub_resource type="Animation" id="Animation_gl4r0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("main_menu:theme_override_font_sizes/font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [61]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect2:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("main_menu2:theme_override_font_sizes/font_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [61]
+}
+
+[sub_resource type="Animation" id="Animation_eawuk"]
+resource_name = "big"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("main_menu:theme_override_font_sizes/font_size")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [61, 65]
+}
+
+[sub_resource type="Animation" id="Animation_fd3p8"]
+resource_name = "fade"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xm0o0"]
+resource_name = "fade_in"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2bd58"]
+resource_name = "quit_big"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("main_menu2:theme_override_font_sizes/font_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [61, 65]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gl4r0"]
+_data = {
+&"RESET": SubResource("Animation_gl4r0"),
+&"big": SubResource("Animation_eawuk"),
+&"fade": SubResource("Animation_fd3p8"),
+&"fade_in": SubResource("Animation_xm0o0"),
+&"quit_big": SubResource("Animation_2bd58")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2bd58"]
+shader = ExtResource("3_smyt7")
+shader_parameter/shake = 0.50000002375
+shader_parameter/noiseQuality = 0.10000000149012
+shader_parameter/noiseIntensity = 0.0
+shader_parameter/offsetIntensity = 0.0
+shader_parameter/colorOffsetIntensity = 0.2
+shader_parameter/pixelSize = 600.0000284525
+shader_parameter/grainIntensity = 0.02000000095
+shader_parameter/use_overlay = true
+shader_parameter/use_lens_distortion = false
+shader_parameter/overlay_color = Color(1, 1, 1, 10)
+shader_parameter/lens_distortion_strength = 0.010000000475
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2bd58")
+
+[node name="Label" type="Label" parent="."]
+z_index = 1
+layout_mode = 0
+offset_left = 85.0
+offset_top = 88.0
+offset_right = 1232.0
+offset_bottom = 206.0
+theme_override_fonts/font = SubResource("FontVariation_smyt7")
+theme_override_font_sizes/font_size = 75
+text = "YOU BURNT THE SPIRIT!"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.48235294)
+position = Vector2(585, 311)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_rbv0y")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="main_menu" type="Button" parent="."]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 512.0
+offset_right = 555.0
+offset_bottom = 604.0
+theme_override_fonts/font = SubResource("FontVariation_51pe1")
+theme_override_font_sizes/font_size = 61
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_smyt7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2bd58")
+text = "Main Menu"
+flat = true
+
+[node name="main_menu2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 650.0
+offset_top = 512.0
+offset_right = 1030.0001
+offset_bottom = 604.0
+theme_override_fonts/font = SubResource("FontVariation_51pe1")
+theme_override_font_sizes/font_size = 61
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_smyt7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2bd58")
+text = "Quit"
+flat = true
+
+[node name="btn_big" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_gl4r0")
+}
+autoplay = "fade_in"
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+z_index = 1
+material = SubResource("ShaderMaterial_2bd58")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ui_click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_8822n")
+
+[node name="btn_press" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_66pfa")
+
+[node name="theme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_66pfa")
+volume_db = -15.0
+autoplay = true
+
+[connection signal="mouse_entered" from="main_menu" to="." method="_on_main_menu_mouse_entered"]
+[connection signal="mouse_exited" from="main_menu" to="." method="_on_main_menu_mouse_exited"]
+[connection signal="pressed" from="main_menu" to="." method="_on_main_menu_pressed"]
+[connection signal="mouse_entered" from="main_menu2" to="." method="_on_main_menu_2_mouse_entered"]
+[connection signal="mouse_exited" from="main_menu2" to="." method="_on_main_menu_2_mouse_exited"]
+[connection signal="pressed" from="main_menu2" to="." method="_on_main_menu_2_pressed"]
+[connection signal="animation_finished" from="btn_big" to="." method="_on_btn_big_animation_finished"]
